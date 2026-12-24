@@ -8,12 +8,15 @@ from langchain_core.output_parsers import PydanticOutputParser
 from core.prompts import STORY_PROMPT
 from core.models import StoryLLMResponse, StoryNodeLLM
 from models.story import Story, StoryNode
+from dotenv import load_dotenv
+
+load_dotenv()
 
 class StoryGenerator:
 
     @classmethod
     def _get_llm(cls):
-        return ChatOpenAI(model="gpt-6-luna", api_key=settings.OPENAI_API_KEY)
+        return ChatOpenAI(model="gpt-6-luna")
 
     @classmethod
     def generate_story(cls, db: Session, session_id: str, theme: str = "fantasy") -> Story:
